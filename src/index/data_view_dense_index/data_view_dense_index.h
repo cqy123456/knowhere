@@ -221,7 +221,7 @@ class DataViewIndexFlat : public DataViewIndexBase {
                             })
                             .getTry();
             if (task.hasException()) {
-                std::runtime_error(std::string("faiss internal error," + task.exception().what()));
+                throw std::runtime_error(std::string("faiss internal error," + task.exception().what()));
             }
         }
         return;
@@ -247,7 +247,7 @@ class DataViewIndexFlat : public DataViewIndexBase {
                             })
                             .getTry();
             if (task.hasException()) {
-                std::runtime_error(std::string("faiss internal error," + task.exception().what()));
+                throw std::runtime_error(std::string("faiss internal error," + task.exception().what()));
             }
         }
         if (is_cosine_) {
